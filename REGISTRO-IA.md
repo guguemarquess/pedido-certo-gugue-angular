@@ -104,3 +104,21 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 5.
+
+### Entrada 7 · 06/12 · Etapa 6 (formulário de novo pedido)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** um formulário reativo para criar pedidos, com validações de verdade e prévia do total.
+- **O que a IA sugeriu:**
+  - `FormBuilder.nonNullable`, com `required` e `email` do Angular;
+  - quatro validadores próprios em `pedidos/validadores.ts`: `nomeCompleto`, `maiorQueZero`, `inteiro` e `cupomValido`;
+  - os itens num `FormArray`, com botões para adicionar e remover;
+  - a região num `mat-select` e a prévia do total usando as mesmas funções da etapa 2 (`criarPedido` e `detalharTotal`);
+  - salvar com POST pelo `PedidosService`.
+- **Avaliação crítica:**
+  - Testado no navegador: enviar vazio mostra todas as mensagens; "Helena" sozinho mostra "Informe nome e sobrenome".
+  - Conferi a prévia à mão: R$ 150,00 menos R$ 20,00 (DESCONTO20, digitado em minúsculas) mais R$ 7,85 de frete Sul = R$ 137,85. Bateu.
+  - **Bug pego no navegador:** depois de salvar, o formulário limpava mas ficava todo vermelho. O `form.reset()` não apaga a marca de "já enviado" que o Material usa para mostrar erros. Troquei por `resetForm()`, da diretiva do formulário. Build e testes não pegariam isso.
+  - O `Validators.min(0)` aceitaria preço zero; por isso o validador próprio `maiorQueZero`.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 6.

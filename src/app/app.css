@@ -16,6 +16,9 @@
 }
 
 .conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   max-width: 960px;
   margin: 24px auto;
   padding: 0 16px;

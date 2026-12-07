@@ -1,0 +1,81 @@
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+  font: var(--mat-sys-title-small);
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.produto {
+  flex: 2 1 200px;
+}
+
+.numero {
+  flex: 1 1 110px;
+}
+
+.item button {
+  margin-top: 8px;
+}
+
+.previa {
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--mat-sys-surface-container);
+}
+
+.previa h3 {
+  margin: 0 0 8px;
+  font: var(--mat-sys-title-small);
+}
+
+.previa dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.previa dd {
+  margin: 0;
+  text-align: right;
+}
+
+.previa .total {
+  font: var(--mat-sys-title-medium);
+}
+
+.aviso {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-secondary-container);
+}
+
+.aviso-erro {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+}

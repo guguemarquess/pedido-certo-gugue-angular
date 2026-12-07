@@ -7,6 +7,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatSelectModule } from '@angular/material/select';
 import { CorDoStatus } from './cor-do-status.directive';
 import { StatusPedidoPipe } from './status-pedido.pipe';
 
@@ -23,6 +24,7 @@ const PECAS = [
   MatIconModule,
   MatInputModule,
   MatProgressBarModule,
+  MatSelectModule,
   CorDoStatus,
   StatusPedidoPipe,
 ];
