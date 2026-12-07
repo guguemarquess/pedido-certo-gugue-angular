@@ -36,3 +36,22 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _O restante a preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 1.
+
+### Entrada 3 · 06/12 · Etapa 2 (modelos e regras)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** trazer os tipos e as regras de negócio do Pedido Certo em TypeScript para a pasta `models/`, com testes.
+- **O que a IA sugeriu:** copiar `tipos`, `frete`, `regras`, `validacao` e `utilitarios`, com cinco adaptações para o Angular:
+  - o id passa a vir do servidor (`NovoPedido`);
+  - o total vira um objeto com nomes, e não uma tupla;
+  - um campo novo, `criadoEm`;
+  - a lista de cupons;
+  - a validação passa a aceitar qualquer status.
+  
+  O texto em reais (`emReais`) saiu, porque no Angular quem formata é o pipe `currency`.
+- **Avaliação crítica:**
+  - A regra "pedido da API entra como pendente" fazia sentido no projeto de TypeScript, mas aqui quebraria a lista: a API guarda pedidos já pagos e enviados. Mudou para "qualquer status válido".
+  - O `tsconfig` do Angular é mais rígido (`noPropertyAccessFromIndexSignature`): `valor.id` virou `valor['id']` na validação.
+  - 18 testes passando (`ng test`).
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 2.
