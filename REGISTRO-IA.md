@@ -88,3 +88,19 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 4.
+
+### Entrada 6 · 06/12 · Etapa 5 (API simulada, HTTP e busca)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** trocar os pedidos de exemplo por uma API de verdade (simulada) e criar a busca por cliente ou produto.
+- **O que a IA sugeriu:**
+  - json-server 0.17.4 com `db.json` e `proxy.conf.json` (o Angular chama `/api` e o proxy leva para a porta 3000, sem problema de CORS);
+  - `npm run dev`, com o `concurrently`, para subir a API e o Angular com um comando só;
+  - `provideHttpClient(withFetch())` e o `PedidosService` com `carregar` (GET), `criar` (POST) e `atualizar` (PUT), cada resposta conferida pelo `validarPedido`;
+  - busca com `FormControl`, `debounceTime`, `distinctUntilChanged` e `toSignal`, ignorando acentos.
+- **Avaliação crítica:**
+  - Coloquei de propósito um pedido quebrado no `db.json` (o 8: preço em texto, região "lua", status "perdido"). Ele foi recusado, com os três motivos no console, e os outros 7 apareceram normalmente. É a prova de que a validação da etapa 2 protege a tela.
+  - A busca "cafe" acha "Café especial": a comparação tira os acentos (`normalizar`, em `models/busca.ts`).
+  - O build passou a avisar que o pacote inicial tem 546 kB (o limite é 500 kB). Ficou anotado para a etapa 7, quando o lazy loading tira telas do pacote inicial.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 5.

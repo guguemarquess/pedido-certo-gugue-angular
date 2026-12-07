@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { ConsoleLogger, Logger } from './core/log';
@@ -17,6 +18,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
+    provideHttpClient(withFetch()),                     // libera o HttpClient (GET, POST, PUT)
     { provide: LOCALE_ID, useValue: 'pt-BR' },          // datas e números no formato brasileiro
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'BRL' }, // o pipe currency usa real por padrão
     { provide: Logger, useClass: ConsoleLogger },        // "quando pedirem um Logger, entregue o ConsoleLogger"

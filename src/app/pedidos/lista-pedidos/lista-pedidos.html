@@ -13,6 +13,20 @@
   </mat-button-toggle-group>
 </section>
 
+<mat-form-field appearance="outline" class="busca">
+  <mat-label>Buscar por cliente ou produto</mat-label>
+  <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+  <input matInput [formControl]="busca" autocomplete="off" />
+</mat-form-field>
+
+@if (servico.carregando()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando pedidos" />
+}
+
+@if (servico.erro(); as erro) {
+  <p class="aviso aviso-erro" role="alert">{{ erro }}</p>
+}
+
 @if (selecionado(); as pedido) {
   <p class="aviso" role="status">Você abriu o pedido #{{ pedido.id }}. A tela de detalhe chega na etapa 7.</p>
 }
@@ -23,6 +37,8 @@
   @for (pedido of visiveis(); track pedido.id) {
     <app-card-pedido [pedido]="pedido" (abrir)="abrir($event)" />
   } @empty {
-    <p>Nenhum pedido com este status.</p>
+    @if (!servico.carregando()) {
+      <p>Nenhum pedido encontrado.</p>
+    }
   }
 </div>
