@@ -1,4 +1,3 @@
 # core
 
-Services usados pelo app inteiro: `PedidosService`, `Logger`, configuração (`InjectionToken`) e o guard de rota.
-Regra: aqui fica o que existe uma vez só no app (singleton). Começa a ser preenchida na etapa 4.
+O que existe uma vez só no app (singleton): `PedidosService`, `Sessao`, `Logger`, a configuração (`APP_CONFIG`), o idioma (`provideLocalePtBr`), o guard de rota e a tela de login.

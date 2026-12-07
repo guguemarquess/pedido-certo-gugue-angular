@@ -1,3 +1,3 @@
 # painel
 
-O painel de resumo por status. Esta pasta vai ser carregada sob demanda (lazy loading) na etapa 7.
+O painel de resumo: contagem por status e faturamento. Carregado sob demanda (`loadComponent` no `app.routes.ts`).

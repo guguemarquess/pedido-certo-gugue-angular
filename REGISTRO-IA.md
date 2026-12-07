@@ -169,3 +169,18 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit do complemento da etapa 8.
+
+### Entrada 11 · 06/12 · Etapa 9 (documentação e entrega)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** o README, a revisão do registro de IA e o PDF de decisões técnicas, com os textos mostrados para mim antes de publicar.
+- **O que a IA sugeriu:**
+  - um README em português no lugar do texto padrão do `ng new` (que estava em inglês e não dizia como rodar a API);
+  - os `LEIA-ME.md` das pastas atualizados (o do painel ainda falava no futuro);
+  - o PDF com os 9 itens do enunciado e uma seção de avaliação crítica (más práticas, desempenho e segurança).
+- **Avaliação crítica:**
+  - Li e aprovei os textos antes da publicação.
+  - O `models/LEIA-ME.md` tinha sido apagado no commit da etapa 2 sem ninguém perceber. Foi recriado nesta etapa.
+  - README desatualizado é uma das críticas que o professor fez em aula: por isso o README descreve o estado final, com a ligação de cada item da rubrica.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 9 e o PDF entregue no Moodle.
