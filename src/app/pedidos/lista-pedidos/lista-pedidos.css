@@ -11,6 +11,16 @@
   font: var(--mat-sys-headline-small);
 }
 
+/* Os 6 filtros não cabem num celular: a fileira rola para o lado, sem alargar a página */
+.cabecalho mat-button-toggle-group {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cabecalho mat-button-toggle {
+  flex-shrink: 0;
+}
+
 .contagem {
   color: var(--mat-sys-on-surface-variant);
 }

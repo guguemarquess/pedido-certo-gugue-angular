@@ -49,8 +49,32 @@
 
 /* Celular: some o subtítulo e os textos do menu ficam só como ícones */
 @media (max-width: 720px) {
+  .barra {
+    gap: 4px;
+    padding: 0 8px;
+  }
+
   .barra-subtitulo,
   .menu .texto {
     display: none;
+  }
+
+  .barra-titulo {
+    font: var(--mat-sys-title-medium);
+  }
+
+  .menu {
+    gap: 0;
+  }
+
+  /* Botão só com ícone: sem a largura mínima de 64px do botão com texto */
+  .menu a,
+  .menu button {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .menu mat-icon {
+    margin: 0;
   }
 }

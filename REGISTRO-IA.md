@@ -140,3 +140,20 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 7.
+
+### Entrada 9 · 06/12 · Etapa 8 (testes e responsividade)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** testes para as partes novas e a conferência da tela em 375 px de largura (um celular pequeno).
+- **O que a IA sugeriu:**
+  - teste do pipe `statusPedido` (os 5 textos);
+  - teste do guard (logado passa; não logado vai para `/login?voltarPara=...`; depois de sair, volta a barrar), rodando com `TestBed.runInInjectionContext`;
+  - teste do `PedidosService` com `HttpTestingController`: GET com contagem, pedido quebrado descartado, erro 500 com mensagem, POST sem id, PUT trocando o pedido, e `garantirCarregado` buscando uma vez só;
+  - testes dos 4 validadores próprios e da busca sem acento.
+  - Total: 34 testes em 9 arquivos, todos passando (eram 18).
+- **Avaliação crítica:**
+  - **A 375 px a página ficava com 459 px de largura:** o menu da barra não cabia (o botão Sair sumia) e os 6 filtros vazavam. Corrigido com botões só de ícone no celular e a fileira de filtros rolando para o lado. Depois da correção, as quatro telas medem 375 px.
+  - O `afterEach(() => http.verify())` garante que nenhum teste deixa chamada HTTP sem resposta.
+  - Os testes de tela (componentes) ficaram de fora. A prioridade foi a regra de negócio, o service e o guard, que é o que o professor cobra.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 8.
