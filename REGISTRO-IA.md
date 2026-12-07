@@ -157,3 +157,15 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 8.
+
+### Entrada 10 · 06/12 · Etapa 8, complemento (teste de integração)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** conferir a rubrica de novo. O item 4.3 pede testes unitários **e de integração**, e até aqui só havia unitários.
+- **O que a IA sugeriu:** um teste que monta a tela de novo pedido de verdade e confere a cadeia inteira: formulário vazio não envia; formulário preenchido mostra a prévia, faz o POST com status "pendente" e o cupom certo, e abre o detalhe do pedido criado.
+- **Avaliação crítica:**
+  - O teste falhou na primeira vez: a prévia saiu como `$150.00`. O idioma brasileiro só existia dentro do `app.config.ts`, e o teste não usa esse arquivo. A correção foi criar `provideLocalePtBr()` em `core/locale.ts`, usado pelo app e pelo teste. Assim, o teste vê a tela como o usuário vê.
+  - Conferido no navegador que o app continua mostrando `R$ 193,41`.
+  - 36 testes em 10 arquivos, todos passando.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit do complemento da etapa 8.
