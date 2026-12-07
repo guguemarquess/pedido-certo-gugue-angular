@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "pedido-certo-angular": {
+    "pedido-certo-gugue-angular": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -24,9 +24,7 @@
                 "input": "public"
               }
             ],
-            "styles": [
-              "src/styles.css"
-            ]
+            "styles": ["src/material-theme.scss", "src/styles.css"]
           },
           "configurations": {
             "production": {
@@ -56,10 +54,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "pedido-certo-angular:build:production"
+              "buildTarget": "pedido-certo-gugue-angular:build:production"
             },
             "development": {
-              "buildTarget": "pedido-certo-angular:build:development"
+              "buildTarget": "pedido-certo-gugue-angular:build:development"
             }
           },
           "defaultConfiguration": "development"

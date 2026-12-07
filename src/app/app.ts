@@ -1,12 +1,17 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
 
+// O componente raiz: a "moldura" que fica sempre na tela.
+// As telas de verdade (lista, detalhe, painel) entram no <router-outlet /> na etapa 7.
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, MatToolbarModule, MatCardModule, MatIconModule],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('pedido-certo-angular');
+  protected readonly titulo = 'Pedido Certo';
 }

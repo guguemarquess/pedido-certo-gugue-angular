@@ -1,0 +1,22 @@
+.barra {
+  gap: 12px;
+  /* No Material 3 a cor da barra vem destas variáveis do tema */
+  --mat-toolbar-container-background-color: var(--mat-sys-primary);
+  --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
+}
+
+.barra-titulo {
+  margin: 0;
+  font: var(--mat-sys-title-large);
+}
+
+.barra-subtitulo {
+  font: var(--mat-sys-body-medium);
+  opacity: 0.8;
+}
+
+.conteudo {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
