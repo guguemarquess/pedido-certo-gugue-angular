@@ -1,1 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Etiquetas de status: usadas pela diretiva appCorDoStatus (src/app/shared) */
+.etiqueta-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-medium);
+}
+.status-pendente { background: #fff4d6; color: #7a5600; }
+.status-pago { background: #dcecff; color: #0b4a8b; }
+.status-enviado { background: #e8e0ff; color: #4a2a9b; }
+.status-entregue { background: #d9f5e3; color: #146c3a; }
+.status-cancelado { background: #eeeeee; color: #555555; }

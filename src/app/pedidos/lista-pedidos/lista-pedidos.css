@@ -1,0 +1,29 @@
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cabecalho h2 {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+.contagem {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.aviso {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-secondary-container);
+}
+
+/* Grade responsiva: quantas colunas couberem, cada uma com pelo menos 240px */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}

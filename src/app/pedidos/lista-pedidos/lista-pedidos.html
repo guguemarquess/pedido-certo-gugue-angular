@@ -1,0 +1,28 @@
+<section class="cabecalho">
+  <h2>Pedidos</h2>
+  <mat-button-toggle-group
+    aria-label="Filtrar por status"
+    [value]="filtro()"
+    (change)="filtro.set($event.value)"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="todos">Todos</mat-button-toggle>
+    @for (s of status; track s) {
+      <mat-button-toggle [value]="s">{{ s | statusPedido }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+</section>
+
+@if (selecionado(); as pedido) {
+  <p class="aviso" role="status">Você abriu o pedido #{{ pedido.id }}. A tela de detalhe chega na etapa 7.</p>
+}
+
+<p class="contagem">{{ visiveis().length }} pedido(s)</p>
+
+<div class="grade">
+  @for (pedido of visiveis(); track pedido.id) {
+    <app-card-pedido [pedido]="pedido" (abrir)="abrir($event)" />
+  } @empty {
+    <p>Nenhum pedido com este status.</p>
+  }
+</div>

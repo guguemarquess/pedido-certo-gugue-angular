@@ -55,3 +55,19 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 2.
+
+### Entrada 4 · 06/12 · Etapa 3 (lista de pedidos, pipe e diretiva)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** a primeira tela de verdade: a lista de pedidos com filtro por status, usando componentes do Material.
+- **O que a IA sugeriu:**
+  - dados de exemplo em `models/pedidos-exemplo.ts`, um pedido para cada status;
+  - o pipe `statusPedido`, que só chama `rotuloStatus` (a regra continua em `models/`, onde já tem teste);
+  - a diretiva `[appCorDoStatus]`, com as cores num lugar só (`styles.css`);
+  - dois componentes: `card-pedido` (só mostra, recebe `input` e avisa com `output`) e `lista-pedidos` (guarda o filtro com `signal` e calcula a lista com `computed`).
+- **Avaliação crítica:**
+  - Conferido no navegador: o filtro "Pago" mostra só o pedido 2, e o total dele (R$ 193,41 = 214,90 menos 10% do BEMVINDO10, frete grátis) bate com a regra.
+  - Os valores saem como `R$77.65` e as datas no formato americano (`12/1/26, 10:20 AM`). Falta configurar o idioma (`LOCALE_ID`), o que fica para a etapa 4.
+  - Durante o trabalho, os `LEIA-ME.md` de `pedidos/` e `shared/` foram apagados sem motivo. Foram restaurados antes do commit.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 3.
