@@ -71,3 +71,20 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 3.
+
+### Entrada 5 · 06/12 · Etapa 4 (services, Logger, configuração e idioma)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** tirar os pedidos de dentro da tela e levar para um service, criar o Logger e a configuração, e corrigir o formato americano de datas e valores.
+- **O que a IA sugeriu:**
+  - `PedidosService` com `@Service()`: a lista fica num `signal` privado e as telas só leem (`asReadonly`);
+  - `Logger` como classe abstrata (o contrato), com `ConsoleLogger` e `SilencioLogger`, escolhido no `app.config.ts`;
+  - `APP_CONFIG`, um `InjectionToken` com `factory`, para `apiUrl` e o tempo do debounce;
+  - `LOCALE_ID 'pt-BR'`, `DEFAULT_CURRENCY_CODE 'BRL'` e `registerLocaleData`;
+  - `UiModule`, um NgModule que junta Material, pipes e a diretiva num kit só.
+- **Avaliação crítica:**
+  - Os 2 testes do `App` quebraram: no teste não existe o `app.config.ts`, então ninguém entregava o `Logger`. A correção foi prover o `SilencioLogger` no próprio teste. Mostra que trocar a implementação é fácil, e que o teste precisa dizer qual quer.
+  - Conferido no navegador: `R$ 77,65` e `01/12/2026 10:20`, e o console mostra `[pedido-certo] 5 pedidos de exemplo carregados`.
+  - O `UiModule` é um jeito antigo (NgModule). Ficou porque o enunciado pede, mas os componentes novos poderiam importar as peças direto.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 4.

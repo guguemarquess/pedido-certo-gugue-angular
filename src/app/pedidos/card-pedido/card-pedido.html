@@ -6,7 +6,7 @@
 
   <mat-card-content class="conteudo">
     <span [appCorDoStatus]="pedido().status">{{ pedido().status | statusPedido }}</span>
-    <p class="total">{{ total() | currency: 'BRL' }}</p>
+    <p class="total">{{ total() | currency }}</p>
     <p class="data">{{ pedido().criadoEm | date: 'short' }} · {{ pedido().itens.length }} item(ns)</p>
   </mat-card-content>
 

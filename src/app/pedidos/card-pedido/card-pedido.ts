@@ -1,17 +1,13 @@
 import { Component, computed, input, output } from '@angular/core';
-import { CurrencyPipe, DatePipe } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
-import { MatButtonModule } from '@angular/material/button';
 import { calcularTotal } from '../../models/regras';
 import type { Pedido } from '../../models/tipos';
-import { CorDoStatus } from '../../shared/cor-do-status.directive';
-import { StatusPedidoPipe } from '../../shared/status-pedido.pipe';
+import { UiModule } from '../../shared/ui.module';
 
 // Componente "burro" (de apresentação): recebe um pedido e avisa quando clicam.
 // Não busca dados nem muda nada: quem decide o que fazer é o componente pai.
 @Component({
   selector: 'app-card-pedido',
-  imports: [MatCardModule, MatButtonModule, CurrencyPipe, DatePipe, CorDoStatus, StatusPedidoPipe],
+  imports: [UiModule], // o kit traz Material, pipes e a diretiva de status
   templateUrl: './card-pedido.html',
   styleUrl: './card-pedido.css',
 })

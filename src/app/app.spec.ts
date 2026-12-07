@@ -1,10 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { Logger, SilencioLogger } from './core/log';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      // No teste não existe o app.config.ts: quem precisa de um Logger recebe o mudo.
+      providers: [{ provide: Logger, useClass: SilencioLogger }],
     }).compileComponents();
   });
 
