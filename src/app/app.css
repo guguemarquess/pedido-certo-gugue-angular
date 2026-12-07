@@ -5,6 +5,14 @@
   --mat-toolbar-container-text-color: var(--mat-sys-on-primary);
 }
 
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
 .barra-titulo {
   margin: 0;
   font: var(--mat-sys-title-large);
@@ -15,6 +23,21 @@
   opacity: 0.8;
 }
 
+.menu {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.menu a,
+.menu button {
+  --mat-button-text-label-text-color: var(--mat-sys-on-primary);
+}
+
+.menu .ativo {
+  background: color-mix(in srgb, var(--mat-sys-on-primary) 18%, transparent);
+}
+
 .conteudo {
   display: flex;
   flex-direction: column;
@@ -22,4 +45,12 @@
   max-width: 960px;
   margin: 24px auto;
   padding: 0 16px;
+}
+
+/* Celular: some o subtítulo e os textos do menu ficam só como ícones */
+@media (max-width: 720px) {
+  .barra-subtitulo,
+  .menu .texto {
+    display: none;
+  }
 }

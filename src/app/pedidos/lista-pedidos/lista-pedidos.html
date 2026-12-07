@@ -27,11 +27,10 @@
   <p class="aviso aviso-erro" role="alert">{{ erro }}</p>
 }
 
-@if (selecionado(); as pedido) {
-  <p class="aviso" role="status">Você abriu o pedido #{{ pedido.id }}. A tela de detalhe chega na etapa 7.</p>
-}
-
-<p class="contagem">{{ visiveis().length }} pedido(s)</p>
+<div class="linha">
+  <p class="contagem">{{ visiveis().length }} pedido(s)</p>
+  <a mat-flat-button routerLink="/pedidos/novo"><mat-icon>add</mat-icon> Novo pedido</a>
+</div>
 
 <div class="grade">
   @for (pedido of visiveis(); track pedido.id) {

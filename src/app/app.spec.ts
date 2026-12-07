@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 import { Logger, SilencioLogger } from './core/log';
 
@@ -11,6 +12,7 @@ describe('App', () => {
       // No teste não existe o app.config.ts: quem precisa de um Logger recebe o mudo.
       providers: [
         { provide: Logger, useClass: SilencioLogger },
+        provideRouter([]),
         provideHttpClient(),
         provideHttpClientTesting(), // HTTP de mentira: nenhuma chamada sai do teste
       ],

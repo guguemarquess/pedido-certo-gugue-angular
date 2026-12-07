@@ -1,0 +1,83 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+mat-card {
+  align-self: stretch;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.dados,
+.totais {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.dados dd,
+.totais dd {
+  margin: 0;
+}
+
+.totais {
+  grid-template-columns: 1fr auto;
+  align-self: stretch;
+  max-width: 320px;
+  margin-left: auto;
+}
+
+.totais dd {
+  text-align: right;
+}
+
+.totais .total {
+  font: var(--mat-sys-title-medium);
+}
+
+.itens {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.itens caption {
+  text-align: left;
+  font: var(--mat-sys-title-small);
+  padding-bottom: 8px;
+}
+
+.itens th,
+.itens td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  text-align: left;
+}
+
+.itens th:not(:first-child),
+.itens td:not(:first-child) {
+  text-align: right;
+}
+
+.aviso-erro {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 16px 16px;
+}

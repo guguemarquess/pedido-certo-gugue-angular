@@ -1,11 +1,28 @@
 <mat-toolbar class="barra">
-  <mat-icon aria-hidden="true">receipt_long</mat-icon>
-  <h1 class="barra-titulo">{{ titulo }}</h1>
-  <span class="barra-subtitulo">Gestão de pedidos</span>
+  <a routerLink="/pedidos" class="marca">
+    <mat-icon aria-hidden="true">receipt_long</mat-icon>
+    <h1 class="barra-titulo">{{ titulo }}</h1>
+    <span class="barra-subtitulo">Gestão de pedidos</span>
+  </a>
+
+  @if (sessao.logado()) {
+    <nav class="menu" aria-label="Principal">
+      <a mat-button routerLink="/pedidos" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }" aria-label="Pedidos">
+        <mat-icon>list</mat-icon><span class="texto">Pedidos</span>
+      </a>
+      <a mat-button routerLink="/pedidos/novo" routerLinkActive="ativo" aria-label="Novo pedido">
+        <mat-icon>add</mat-icon><span class="texto">Novo</span>
+      </a>
+      <a mat-button routerLink="/painel" routerLinkActive="ativo" aria-label="Painel">
+        <mat-icon>bar_chart</mat-icon><span class="texto">Painel</span>
+      </a>
+      <button mat-button type="button" (click)="sair()" [attr.aria-label]="'Sair (' + sessao.usuario() + ')'">
+        <mat-icon>logout</mat-icon><span class="texto">Sair</span>
+      </button>
+    </nav>
+  }
 </mat-toolbar>
 
 <main class="conteudo">
-  <app-novo-pedido />
-  <app-lista-pedidos />
   <router-outlet />
 </main>

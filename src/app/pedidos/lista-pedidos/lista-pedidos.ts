@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { APP_CONFIG } from '../../core/config';
 import { PedidosService } from '../../core/pedidos.service';
@@ -13,17 +14,17 @@ import { CardPedido } from '../card-pedido/card-pedido';
 // Os pedidos vêm do PedidosService, que busca na API.
 @Component({
   selector: 'app-lista-pedidos',
-  imports: [UiModule, ReactiveFormsModule, CardPedido],
+  imports: [UiModule, ReactiveFormsModule, RouterLink, CardPedido],
   templateUrl: './lista-pedidos.html',
   styleUrl: './lista-pedidos.css',
 })
 export class ListaPedidos {
   protected readonly servico = inject(PedidosService);
   private readonly config = inject(APP_CONFIG);
+  private readonly router = inject(Router);
 
   protected readonly status = STATUS_PEDIDO; // as opções do filtro
   protected readonly filtro = signal<StatusPedido | 'todos'>('todos');
-  protected readonly selecionado = signal<Pedido | null>(null);
 
   // O campo de busca. Cada tecla gera um valor; o pipe decide quais valem.
   protected readonly busca = new FormControl('', { nonNullable: true });
@@ -50,8 +51,8 @@ export class ListaPedidos {
     this.servico.carregar(); // ao abrir a tela, busca os pedidos na API
   }
 
-  // Chamado quando um card emite "abrir". Na etapa 7, vira a navegação para /pedidos/:id.
+  // Chamado quando um card emite "abrir": vai para o detalhe, /pedidos/:id.
   protected abrir(pedido: Pedido): void {
-    this.selecionado.set(pedido);
+    this.router.navigate(['/pedidos', pedido.id]);
   }
 }

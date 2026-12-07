@@ -1,0 +1,24 @@
+<h2>Painel</h2>
+
+@if (servico.carregando()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando pedidos" />
+}
+
+<ul class="grade">
+  @for (s of status; track s) {
+    <li>
+      <mat-card appearance="outlined" class="indicador">
+        <span [appCorDoStatus]="s">{{ s | statusPedido }}</span>
+        <strong class="numero">{{ servico.contagem()[s] }}</strong>
+        <span class="legenda">pedido(s)</span>
+      </mat-card>
+    </li>
+  }
+</ul>
+
+<mat-card appearance="outlined" class="indicador faturamento">
+  <span class="legenda">Faturamento (pedidos pagos, enviados e entregues)</span>
+  <strong class="numero">{{ faturamento() | currency }}</strong>
+</mat-card>
+
+<a mat-button routerLink="/pedidos">Ver a lista de pedidos</a>

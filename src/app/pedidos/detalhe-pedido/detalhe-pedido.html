@@ -1,0 +1,74 @@
+<a mat-button routerLink="/pedidos"><mat-icon>arrow_back</mat-icon> Voltar para a lista</a>
+
+@if (pedido(); as p) {
+  <mat-card appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Pedido #{{ p.id }}</mat-card-title>
+      <mat-card-subtitle>Criado em {{ p.criadoEm | date: 'short' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="conteudo">
+      <span [appCorDoStatus]="p.status">{{ p.status | statusPedido }}</span>
+
+      <dl class="dados">
+        <dt>Cliente</dt>
+        <dd>{{ p.cliente ? p.cliente.nome + ' (' + p.cliente.email + ')' : 'Visitante' }}</dd>
+        <dt>Região</dt>
+        <dd>{{ nomeDaRegiao(p.regiao) }}</dd>
+        <dt>Pagamento</dt>
+        <dd>{{ descreverPagamento(p.pagamento) }}</dd>
+        @if (p.cupom) {
+          <dt>Cupom</dt>
+          <dd>{{ p.cupom.codigo }}</dd>
+        }
+      </dl>
+
+      <table class="itens">
+        <caption>Itens do pedido</caption>
+        <thead>
+          <tr><th scope="col">Produto</th><th scope="col">Qtd.</th><th scope="col">Preço</th><th scope="col">Subtotal</th></tr>
+        </thead>
+        <tbody>
+          @for (item of itens(); track $index) {
+            <tr>
+              <td>{{ item.produto }}</td>
+              <td>{{ item.quantidade }}</td>
+              <td>{{ item.precoUnitario | currency }}</td>
+              <td>{{ item.subtotal | currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      @if (total(); as t) {
+        <dl class="totais">
+          <dt>Itens</dt><dd>{{ t.subtotal | currency }}</dd>
+          <dt>Desconto</dt><dd>- {{ t.desconto | currency }}</dd>
+          <dt>Frete</dt><dd>{{ t.frete === 0 ? 'Grátis' : (t.frete | currency) }}</dd>
+          <dt class="total">Total</dt><dd class="total">{{ t.total | currency }}</dd>
+        </dl>
+      }
+
+      @if (erro(); as mensagem) {
+        <p class="aviso-erro" role="alert">{{ mensagem }}</p>
+      }
+    </mat-card-content>
+
+    <mat-card-actions class="acoes">
+      @for (acao of acoes; track acao.status) {
+        <button
+          mat-stroked-button
+          type="button"
+          [disabled]="salvando() || !podeMudarPara(p, acao.status)"
+          (click)="mudar(p, acao.status)"
+        >
+          <mat-icon>{{ acao.icone }}</mat-icon> {{ acao.rotulo }}
+        </button>
+      }
+    </mat-card-actions>
+  </mat-card>
+} @else if (servico.carregando()) {
+  <mat-progress-bar mode="indeterminate" aria-label="Carregando pedido" />
+} @else {
+  <p role="alert">Pedido #{{ id() }} não encontrado.</p>
+}

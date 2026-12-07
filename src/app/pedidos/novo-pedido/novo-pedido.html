@@ -100,11 +100,9 @@
       @if (erroAoSalvar(); as erro) {
         <p class="aviso aviso-erro" role="alert">{{ erro }}</p>
       }
-      @if (criado(); as pedido) {
-        <p class="aviso" role="status">Pedido #{{ pedido.id }} criado.</p>
-      }
 
       <div class="acoes">
+        <a mat-button routerLink="/pedidos">Cancelar</a>
         <button mat-flat-button type="submit" [disabled]="salvando()">
           {{ salvando() ? 'Salvando...' : 'Salvar pedido' }}
         </button>

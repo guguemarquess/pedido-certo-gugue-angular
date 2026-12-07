@@ -122,3 +122,21 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - _A preencher depois da minha revisão._
 - **O que eu mudei e por quê:** _a preencher._
 - **Evidência:** o commit da etapa 6.
+
+### Entrada 8 · 06/12 · Etapa 7 (rotas, guard, detalhe e painel)
+- **Ferramenta:** Claude (Anthropic), no Claude Code.
+- **O que eu pedi:** separar o app em telas com rotas, proteger as telas com login e criar o detalhe do pedido e o painel.
+- **O que a IA sugeriu:**
+  - `/login` com entrada simulada (só o nome, guardado na `sessionStorage`) e o guard funcional `autenticadoGuard`, que manda para o login lembrando aonde a pessoa ia (`?voltarPara=`);
+  - `/pedidos` com `loadChildren` (lista, `novo` e `:id`) e `/painel` com `loadComponent`; redirect de `''` e `'**'` para a lista;
+  - `withComponentInputBinding`: o `:id` da URL chega no detalhe como `input()`;
+  - no detalhe, os botões pagar, enviar, entregar e cancelar ficam ativos conforme `podeMudarPara` e salvam com PUT;
+  - na barra, `routerLink` e `routerLinkActive`, com os textos virando só ícones no celular.
+- **Avaliação crítica:**
+  - **Bug pego no navegador:** no login, apertar Enter recarregava a página inteira e perdia o `voltarPara`. O `<form>` não tinha `[formGroup]`, e sem ele o Angular não assume o envio. Corrigido com um `FormGroup`.
+  - **O lazy loading não diminuiu o pacote como esperado:** o login (que carrega de cara) importava o `UiModule` inteiro, e com ele todo o Material. Importando só as 4 peças que o login usa, o pacote inicial caiu de 670 kB para 539 kB. O limite de aviso foi de 500 kB para 600 kB, de forma consciente: o que sobrou é a base do Angular, do roteador, dos formulários, do HTTP e do Material.
+  - Testado: `/painel` sem login vai para o login e volta ao painel depois; contagem 2/2/1/1/1 e faturamento de R$ 496,77 conferidos à mão; pedido 1 pago pelo botão (Pagar e Entregar desativam, Enviar ativa); `/qualquer-coisa` volta para a lista; `/pedidos/999` mostra "não encontrado".
+  - O login é simulado e a sessão fica no navegador: não é segurança de verdade, só demonstra o guard.
+  - _A preencher depois da minha revisão._
+- **O que eu mudei e por quê:** _a preencher._
+- **Evidência:** o commit da etapa 7.

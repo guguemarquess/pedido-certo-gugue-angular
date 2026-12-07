@@ -64,13 +64,9 @@ legend {
   font: var(--mat-sys-title-medium);
 }
 
-.aviso {
+.aviso-erro {
   padding: 8px 12px;
   border-radius: 8px;
-  background: var(--mat-sys-secondary-container);
-}
-
-.aviso-erro {
   background: var(--mat-sys-error-container);
   color: var(--mat-sys-on-error-container);
 }
@@ -78,4 +74,5 @@ legend {
 .acoes {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
 }

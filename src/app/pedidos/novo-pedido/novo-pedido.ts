@@ -1,12 +1,13 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroupDirective, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { PedidosService } from '../../core/pedidos.service';
 import { buscarCupom } from '../../models/cupons';
 import { REGIOES, type Regiao } from '../../models/frete';
 import { criarPedido, detalharTotal, type DetalheDoTotal } from '../../models/regras';
-import type { ItemPedido, Pedido } from '../../models/tipos';
+import type { ItemPedido } from '../../models/tipos';
 import { UiModule } from '../../shared/ui.module';
 import { cupomValido, inteiro, maiorQueZero, nomeCompleto } from '../validadores';
 
@@ -14,20 +15,20 @@ import { cupomValido, inteiro, maiorQueZero, nomeCompleto } from '../validadores
 // e o HTML só liga cada campo ao seu controle com formControlName.
 @Component({
   selector: 'app-novo-pedido',
-  imports: [UiModule, ReactiveFormsModule],
+  imports: [UiModule, ReactiveFormsModule, RouterLink],
   templateUrl: './novo-pedido.html',
   styleUrl: './novo-pedido.css',
 })
 export class NovoPedido {
   private readonly fb = inject(FormBuilder).nonNullable; // nonNullable: reset volta ao valor inicial, nunca a null
   private readonly servico = inject(PedidosService);
+  private readonly router = inject(Router);
 
   // A diretiva do <form>: ela guarda se o formulário "já foi enviado".
   private readonly diretiva = viewChild.required(FormGroupDirective);
 
   protected readonly regioes = REGIOES;
   protected readonly salvando = signal(false);
-  protected readonly criado = signal<Pedido | null>(null);
   protected readonly erroAoSalvar = signal<string | null>(null);
 
   protected readonly form = this.fb.group({
@@ -89,12 +90,10 @@ export class NovoPedido {
     this.servico.criar(novo).subscribe({
       next: (pedido) => {
         this.salvando.set(false);
-        this.criado.set(pedido);
-        this.itens.clear();
-        this.itens.push(this.novoItem());
         // resetForm (e não form.reset): também apaga a marca de "enviado",
         // senão o Material pinta todos os campos vazios de vermelho.
         this.diretiva().resetForm();
+        this.router.navigate(['/pedidos', pedido.id]); // abre o detalhe do pedido recém-criado
       },
       error: () => {
         this.salvando.set(false);

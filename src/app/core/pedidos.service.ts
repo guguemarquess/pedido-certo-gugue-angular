@@ -19,6 +19,7 @@ export class PedidosService {
   private readonly _pedidos = signal<readonly Pedido[]>([]);
   private readonly _carregando = signal(false);
   private readonly _erro = signal<string | null>(null);
+  private jaCarregou = false;
 
   readonly pedidos = this._pedidos.asReadonly();
   readonly carregando = this._carregando.asReadonly();
@@ -40,6 +41,7 @@ export class PedidosService {
         }
         this._pedidos.set(validos);
         this._carregando.set(false);
+        this.jaCarregou = true;
         this.log.info(`${validos.length} pedidos carregados da API`);
       },
       error: (falha: unknown) => {
@@ -48,6 +50,11 @@ export class PedidosService {
         this.log.erro('Falha no GET /pedidos', falha);
       },
     });
+  }
+
+  // Para quem abre um link direto (/pedidos/3 ou /painel): só busca se ainda não buscou.
+  garantirCarregado(): void {
+    if (!this.jaCarregou && !this._carregando()) this.carregar();
   }
 
   buscarPorId(id: number): Pedido | undefined {
