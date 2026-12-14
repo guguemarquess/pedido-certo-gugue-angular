@@ -22,7 +22,7 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
 - **Ferramenta:** Claude (Anthropic), no Claude Code, usado como professor nos meus estudos.
 - **O que eu pedi:** um plano para o projeto final de Angular, com o mesmo método do projeto de TypeScript (uma etapa por commit, explicada depois).
 - **O que a IA sugeriu:** duas opções de tema (evoluir o Pedido Certo ou continuar a Loja do Café da aula), Angular Material como biblioteca de interface, 5 telas com rotas, pastas organizadas por domínio e 9 etapas ligadas aos 16 itens da rubrica.
-- **Avaliação crítica:** _a preencher depois da minha revisão._
+- **Avaliação crítica:** concordei com o plano. Ligar cada etapa a itens da rubrica me deixou ver o que faltava a cada commit, e o método (uma etapa por commit, explicada depois) era o mesmo do meu projeto de TypeScript.
 - **O que eu mudei e por quê:** escolhi o **Pedido Certo**, porque é um sistema de gestão (um dos contextos do enunciado), as regras de negócio eu já conheço do projeto de TypeScript e o resultado fica diferente do código feito ao vivo na aula.
 - **Evidência:** `PLANO-DO-PROJETO.md` na minha pasta de estudos.
 
@@ -33,8 +33,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
 - **Avaliação crítica:**
   - Na primeira versão, a barra do topo apareceu **sem cor**: o atributo `color="primary"` não funciona mais no Material 3. A correção foi usar as variáveis do tema (`--mat-toolbar-container-background-color`). Ponto de atenção: muita sugestão de IA e de tutorial ainda usa o jeito antigo.
   - O `ng new` gera a página com `lang="en"` e o título `PedidoCertoAngular`. Troquei para `pt-BR` e `Pedido Certo`, porque o app é para o Brasil.
-  - _O restante a preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - Concordo com as pastas por domínio: foi a crítica que o professor fez ao projeto de um colega na aula de 03/12 (componentes jogados na raiz, sem dizer quem é quem).
+- **O que eu mudei e por quê:** não mudei o código. Aceitei as duas correções (cor da barra e idioma da página) porque o problema e a correção aparecem na tela.
 - **Evidência:** o commit da etapa 1.
 
 ### Entrada 3 · 06/12 · Etapa 2 (modelos e regras)
@@ -52,8 +52,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - A regra "pedido da API entra como pendente" fazia sentido no projeto de TypeScript, mas aqui quebraria a lista: a API guarda pedidos já pagos e enviados. Mudou para "qualquer status válido".
   - O `tsconfig` do Angular é mais rígido (`noPropertyAccessFromIndexSignature`): `valor.id` virou `valor['id']` na validação.
   - 18 testes passando (`ng test`).
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - A regra "todo pedido da API chega pendente" era do projeto anterior; mudar para "qualquer status válido" foi a decisão certa para esta API.
+- **O que eu mudei e por quê:** não mudei. As regras são as mesmas que eu já conhecia do projeto de TypeScript, e a mudança na regra de status faz sentido: a regra antiga esconderia da lista os pedidos já pagos e enviados.
 - **Evidência:** o commit da etapa 2.
 
 ### Entrada 4 · 06/12 · Etapa 3 (lista de pedidos, pipe e diretiva)
@@ -68,8 +68,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - Conferido no navegador: o filtro "Pago" mostra só o pedido 2, e o total dele (R$ 193,41 = 214,90 menos 10% do BEMVINDO10, frete grátis) bate com a regra.
   - Os valores saem como `R$77.65` e as datas no formato americano (`12/1/26, 10:20 AM`). Falta configurar o idioma (`LOCALE_ID`), o que fica para a etapa 4.
   - Durante o trabalho, os `LEIA-ME.md` de `pedidos/` e `shared/` foram apagados sem motivo. Foram restaurados antes do commit.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - Achei importante que a revisão tenha conferido o total de um pedido à mão: é a mesma conta que eu faria para homologar a tela.
+- **O que eu mudei e por quê:** não mudei. Concordo com a restauração dos LEIA-ME apagados antes do commit, porque eles explicam o que mora em cada pasta.
 - **Evidência:** o commit da etapa 3.
 
 ### Entrada 5 · 06/12 · Etapa 4 (services, Logger, configuração e idioma)
@@ -85,8 +85,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - Os 2 testes do `App` quebraram: no teste não existe o `app.config.ts`, então ninguém entregava o `Logger`. A correção foi prover o `SilencioLogger` no próprio teste. Mostra que trocar a implementação é fácil, e que o teste precisa dizer qual quer.
   - Conferido no navegador: `R$ 77,65` e `01/12/2026 10:20`, e o console mostra `[pedido-certo] 5 pedidos de exemplo carregados`.
   - O `UiModule` é um jeito antigo (NgModule). Ficou porque o enunciado pede, mas os componentes novos poderiam importar as peças direto.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - A troca para pt-BR resolveu o que mais incomodava na tela: valores e datas no formato americano.
+- **O que eu mudei e por quê:** não mudei. O Logger com duas versões me ajudou a entender a injeção de dependência: o mesmo service usa o logger do console no app e o mudo nos testes.
 - **Evidência:** o commit da etapa 4.
 
 ### Entrada 6 · 06/12 · Etapa 5 (API simulada, HTTP e busca)
@@ -101,8 +101,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - Coloquei de propósito um pedido quebrado no `db.json` (o 8: preço em texto, região "lua", status "perdido"). Ele foi recusado, com os três motivos no console, e os outros 7 apareceram normalmente. É a prova de que a validação da etapa 2 protege a tela.
   - A busca "cafe" acha "Café especial": a comparação tira os acentos (`normalizar`, em `models/busca.ts`).
   - O build passou a avisar que o pacote inicial tem 546 kB (o limite é 500 kB). Ficou anotado para a etapa 7, quando o lazy loading tira telas do pacote inicial.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - O pedido 8 recusado com os três motivos no console foi a melhor demonstração de por que validar o que vem da API.
+- **O que eu mudei e por quê:** não mudei. Concordo em manter o pedido quebrado no db.json, porque ele prova na prática que a validação protege a tela.
 - **Evidência:** o commit da etapa 5.
 
 ### Entrada 7 · 06/12 · Etapa 6 (formulário de novo pedido)
@@ -119,8 +119,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - Conferi a prévia à mão: R$ 150,00 menos R$ 20,00 (DESCONTO20, digitado em minúsculas) mais R$ 7,85 de frete Sul = R$ 137,85. Bateu.
   - **Bug pego no navegador:** depois de salvar, o formulário limpava mas ficava todo vermelho. O `form.reset()` não apaga a marca de "já enviado" que o Material usa para mostrar erros. Troquei por `resetForm()`, da diretiva do formulário. Build e testes não pegariam isso.
   - O `Validators.min(0)` aceitaria preço zero; por isso o validador próprio `maiorQueZero`.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - O bug do formulário vermelho mostrou que build e testes passando não garantem que a tela está certa.
+- **O que eu mudei e por quê:** não mudei. Aceitei a troca por resetForm() porque o bug aparecia na tela e sumiu depois da correção.
 - **Evidência:** o commit da etapa 6.
 
 ### Entrada 8 · 06/12 · Etapa 7 (rotas, guard, detalhe e painel)
@@ -137,8 +137,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - **O lazy loading não diminuiu o pacote como esperado:** o login (que carrega de cara) importava o `UiModule` inteiro, e com ele todo o Material. Importando só as 4 peças que o login usa, o pacote inicial caiu de 670 kB para 539 kB. O limite de aviso foi de 500 kB para 600 kB, de forma consciente: o que sobrou é a base do Angular, do roteador, dos formulários, do HTTP e do Material.
   - Testado: `/painel` sem login vai para o login e volta ao painel depois; contagem 2/2/1/1/1 e faturamento de R$ 496,77 conferidos à mão; pedido 1 pago pelo botão (Pagar e Entregar desativam, Enviar ativa); `/qualquer-coisa` volta para a lista; `/pedidos/999` mostra "não encontrado".
   - O login é simulado e a sessão fica no navegador: não é segurança de verdade, só demonstra o guard.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - Concordo que o login é só uma demonstração: num sistema real, quem protege os dados é o servidor.
+- **O que eu mudei e por quê:** não mudei. Testei no navegador: paguei, enviei e entreguei o pedido 1, e o log da API mostrou os três PUT. Aceitei subir o limite do pacote para 600 kB porque o motivo ficou explicado.
 - **Evidência:** o commit da etapa 7.
 
 ### Entrada 9 · 06/12 · Etapa 8 (testes e responsividade)
@@ -154,8 +154,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - **A 375 px a página ficava com 459 px de largura:** o menu da barra não cabia (o botão Sair sumia) e os 6 filtros vazavam. Corrigido com botões só de ícone no celular e a fileira de filtros rolando para o lado. Depois da correção, as quatro telas medem 375 px.
   - O `afterEach(() => http.verify())` garante que nenhum teste deixa chamada HTTP sem resposta.
   - Os testes de tela (componentes) ficaram de fora. A prioridade foi a regra de negócio, o service e o guard, que é o que o professor cobra.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - A tela no celular foi conferida em 375 px, e a página parou de ficar mais larga que a tela.
+- **O que eu mudei e por quê:** não mudei. Concordo em priorizar os testes de regra de negócio, service e guard, que são o que a disciplina mais cobra.
 - **Evidência:** o commit da etapa 8.
 
 ### Entrada 10 · 06/12 · Etapa 8, complemento (teste de integração)
@@ -166,8 +166,8 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - O teste falhou na primeira vez: a prévia saiu como `$150.00`. O idioma brasileiro só existia dentro do `app.config.ts`, e o teste não usa esse arquivo. A correção foi criar `provideLocalePtBr()` em `core/locale.ts`, usado pelo app e pelo teste. Assim, o teste vê a tela como o usuário vê.
   - Conferido no navegador que o app continua mostrando `R$ 193,41`.
   - 36 testes em 10 arquivos, todos passando.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - O próprio teste pegou um erro de idioma: mostra que o teste de integração vale a pena.
+- **O que eu mudei e por quê:** não mudei. Concordo com a função provideLocalePtBr(): o teste precisa ver a tela como o usuário vê.
 - **Evidência:** o commit do complemento da etapa 8.
 
 ### Entrada 11 · 06/12 · Etapa 9 (documentação e entrega)
@@ -181,6 +181,6 @@ O enunciado permite usar IA, desde que cada sugestão seja **avaliada, ajustada 
   - Li e aprovei os textos antes da publicação.
   - O `models/LEIA-ME.md` tinha sido apagado no commit da etapa 2 sem ninguém perceber. Foi recriado nesta etapa.
   - README desatualizado é uma das críticas que o professor fez em aula: por isso o README descreve o estado final, com a ligação de cada item da rubrica.
-  - _A preencher depois da minha revisão._
-- **O que eu mudei e por quê:** _a preencher._
+  - O README agora explica como rodar a API junto com o Angular, o que o texto padrão do ng new não fazia.
+- **O que eu mudei e por quê:** revisei e aprovei o README e o PDF antes da publicação. Na revisão final antes da entrega, foram corrigidas duas imprecisões do README: a versão mínima do Node e a explicação de que a etapa 8 tem dois commits.
 - **Evidência:** o commit da etapa 9 e o PDF entregue no Moodle.

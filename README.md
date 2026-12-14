@@ -16,7 +16,7 @@ As telas de pedidos e o painel só abrem depois do login.
 
 ## Como rodar
 
-Precisa do Node.js 22 ou mais novo.
+Precisa do Node.js 22.22 (ou 24.15, ou mais novo), a versão mínima do Angular 22.
 
 ```bash
 npm install
@@ -116,4 +116,4 @@ Usei o Claude (Anthropic), no Claude Code, durante todo o projeto. Cada uso est�
 
 ## Histórico
 
-Cada etapa do projeto é um commit (`etapa 1` a `etapa 9`), para que a evolução possa ser acompanhada pelo histórico do GitHub.
+Cada etapa do projeto virou um commit com o nome `etapa N: ...` (de 1 a 9; a etapa 8 tem dois, porque o teste de integração entrou depois), para que a evolução possa ser acompanhada pelo histórico do GitHub.
